@@ -1,0 +1,33 @@
+schema: spec-driven
+
+context: |
+  Product: ward — local coordination layer for parallel AI coding agents on one repository,
+  built on jj (jj-lib). One Rust binary `ward` (crate `wardvcs`): daemon as the single writer
+  to jj, CLI with --json, git/jj shims, wards (executable invariants with a human-written why),
+  drift notifications. Status: design; success of v0.1 measured by an A/B benchmark vs plain
+  git worktrees with thresholds written before the run.
+
+  Sources of truth:
+  - Board and backlog: Forgejo issues at http://100.99.144.101:3000/frodosik/ward (Forgejo MCP
+    tools). Project board columns: To propose / In OpenSpec / Blocked / In review / Done.
+  - Decisions: issue comment threads; standing rulings are pinned comments.
+  - Vocabulary: glossary in docs/ward-design.md section 2 (design doc stays Ukrainian, it is
+    the source; all new artifacts are English).
+
+  Conventions:
+  - Tracks: A = hotfix/chore (no OpenSpec), B = micro (proposal <=10 lines), C = standard
+    (Owner Brief <=400 words). Routing is deterministic, blast-radius rules in the groom-ward skill.
+  - Gates: G1 = Owner Brief sign-off (owner only); merge, release and deploy are owner-only.
+  - Acceptance: every criterion needs a real command/test/screenshot as evidence.
+  - Branches: change/<name> for B/C, hotfix/<slug> or chore/<slug> for A; merge commit into
+    main, never squash.
+
+rules:
+  proposal:
+    - "Open with `## Owner Brief` (<=400 words): value, explicit Non-goals, Merge Danger (`Door: one-way|two-way`, `Blast Radius: low|medium|high`). Micro changes (track B) max 10 lines."
+    - "Every requirement traces to docs/ward-design.md decisions or an issue; name the issue ID."
+  specs:
+    - "Every Requirement states one observable behavior and carries >=1 happy-path and >=1 failure/edge Scenario."
+  tasks:
+    - "One task = one vertical slice naming `Scope:` (exact files), `Done when:` (observable criterion), and `Verify:` (exact command + one negative check)."
+    - "Two task states only (`- [ ]` and `- [x]`); blocked tasks stay `- [ ]` naming blocker and unblock condition."
