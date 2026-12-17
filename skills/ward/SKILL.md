@@ -5,7 +5,7 @@ description: Coordination protocol for parallel coding agents on one repo via wa
 
 # ward
 
-ward coordinates 3–8 agents on one repo (on top of Jujutsu). Each agent has its own workspace; a daemon is the only writer to jj; changes land on local trunk through a serialized queue whose gate runs the full test suite and all hard wards (executable invariants, each with a human-written "why"). Humans approve candidate wards and do all pushes.
+ward coordinates multiple agents on one repo (on top of Jujutsu). Each agent has its own workspace; a daemon is the only writer to jj; changes land on local trunk through a serialized queue whose gate runs the full test suite and all hard wards (executable invariants, each with a human-written "why"). Humans approve candidate wards and do all pushes.
 
 **Invariant to protect: trunk stays green; wards are never silently weakened.**
 
