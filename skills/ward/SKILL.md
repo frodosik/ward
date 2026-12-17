@@ -15,7 +15,7 @@ ward coordinates multiple agents on one repo (on top of Jujutsu). Each agent has
 2. Work in your workspace (your cwd).
 3. Save progress: `git commit -m "<why>"` or `ward checkpoint --intent "<why>"`. Intent = **why**, not what.
 4. `ward integrate` — returns a ticket. The result arrives later as a `[ward]` event.
-5. Keep working. Events are appended to the stderr of every `ward` and `git` command you run; each is shown once.
+5. Keep working. Events are appended to the stderr of every `ward`, `git` and `jj` command you run.
 
 ## Events
 
@@ -63,6 +63,10 @@ Keys in order: `violated, by, at, why, next`. At most 3 events per delivery; ove
 | `--amend`, `add -p`, `stash`, `checkout`, `switch`, `rebase`, `merge`, `reset`, `push` | Refused with a one-line hint. Follow the hint. Do not retry, rephrase, or call git by absolute path. |
 
 Need fresh trunk: `ward sync`.
+
+- Stay inside your workspace: do not `cd` or run commands outside it; mutations from outside are refused.
+- Run `git status` as its own command, not at the end of a long pipeline: events are printed at the end of output.
+- Unresolved events repeat until you resolve them (`ward sync`, `ward ack`, a new `ward integrate`).
 
 ## Wards
 

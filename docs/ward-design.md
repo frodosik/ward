@@ -97,7 +97,7 @@ ward — локальний шар контролю версій для одно
 - Непрочитані події агента дописуються до виводу КОЖНОЇ команди `ward` і КОЖНОЇ шимованої команди `git`/`jj`. Агенти постійно викликають `git status`/`git diff`, тож шим — універсальний «хук».
 - Події йдуть у **stderr**, кожна з префіксом `[ward]`. stdout лишається придатним для парсингу (`git status --porcelain`, `--json`).
 - `ward <cmd> --json` кладе події в масив `"events": []` замість stderr.
-- Курсор доставки на агента — у `state.db`. Подію показано один раз. Нічого нового — вивід порожній.
+- Курсор доставки на агента — у `state.db`. `landed` і `context` показуються один раз. `drift`, `rejected`, `blocked` і `scope-removed` повторюються, доки агент їх не розв'яже (`ward sync`, `ward ack`, новий `ward integrate` або рішення людини), не частіше ніж раз на 2 хв на подію. Нічого нового чи нагадувати нічого — вивід порожній. Події друкуються в **кінці** виводу: харнеси обрізають середину довгого виводу (Hermes лишає 40 % початку і 60 % кінця).
 - Бюджет: ≤ 80 токенів на подію, ≤ 3 події за доставку. Надлишок: `[ward] +N more: ward events`.
 
 ### Необов'язкові адаптери
@@ -121,7 +121,7 @@ v0.1 постачає нуль або один. Ніщо не залежить �
 
 ### Hermes Agent — основний харнес
 
-Контракт H1–H3 Hermes виконує, але є застереження. Джерела: [tools](https://hermes-agent.nousresearch.com/docs/user-guide/features/tools), [security](https://hermes-agent.nousresearch.com/docs/user-guide/security), [skills](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills), [hooks](https://hermes-agent.nousresearch.com/docs/user-guide/features/hooks), [delegation](https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation).
+Контракт H1–H3 Hermes виконує, але є застереження. **Повний розбір з кодом Hermes, spikes і конфігом — [hermes-integration.md](hermes-integration.md).** Важлива поправка звідти: `hermes chat` — лише клієнт, а термінал агента працює в процесі gateway, одному на `HERMES_HOME`. Тому кожен агент отримує свій `HERMES_HOME` і свій gateway, а доставка подій змінена з «показано один раз» на «повторюється, доки не розв'язано». Джерела: [tools](https://hermes-agent.nousresearch.com/docs/user-guide/features/tools), [security](https://hermes-agent.nousresearch.com/docs/user-guide/security), [skills](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills), [hooks](https://hermes-agent.nousresearch.com/docs/user-guide/features/hooks), [delegation](https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation).
 
 - **Запуск:** один процес Hermes на агента, `ward run --agent a1 -- hermes chat`. Не використовувати `--worktree` Hermes (git worktree поза контролем ward) і не роздавати агентів через `delegate_task` (субагенти одного процесу ward бачить як одного агента).
 - **v0.1 — лише local backend.** Docker-backend не успадковує PATH і env хоста: шим туди не потрапить.
