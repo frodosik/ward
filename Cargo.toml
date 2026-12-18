@@ -1,0 +1,9 @@
+[package]
+name = "wardvcs"
+version = "0.1.0"
+edition = "2021"
+description = "Ward — local coordination layer for parallel AI coding agents on one repository"
+
+[[bin]]
+name = "ward"
+path = "src/main.rs"

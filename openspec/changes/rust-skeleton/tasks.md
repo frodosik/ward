@@ -1,6 +1,6 @@
 # Tasks — rust-skeleton
 
-- [ ] Crate scaffold
+- [x] Crate scaffold
   Scope: `Cargo.toml`, `src/main.rs`
   Done when: `cargo build` produces `target/debug/ward` and `ward --version` prints a version.
   Verify: `cargo build && ./target/debug/ward --version` (negative: remove `[[bin]]` and the build fails).
