@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    # The runner maps ubuntu-latest to node:lts, which has no Rust toolchain
+    # (run #1 failed with "cargo: command not found"). Override the job image
+    # with a full Rust image (rustfmt + clippy included). actions/checkout@v4
+    # is a node action and cannot run here, so checkout is done natively with
+    # git (SHA fetch over http from the Forgejo instance is proven to work).
+    container: rust:1-bookworm
+    steps:
+      - name: Checkout
+        run: |
+          git init .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git fetch --depth 1 origin "$GITHUB_SHA"
+          git checkout --force FETCH_HEAD
+      - name: Format
+        run: cargo fmt --check
+      - name: Clippy
+        run: cargo clippy -- -D warnings
+      - name: Test
+        run: cargo test
