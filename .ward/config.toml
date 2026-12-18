@@ -1,0 +1,12 @@
+# Sample ward configuration — schema sample with example values.
+# Keys defined by the rust-skeleton change: gate.command, tree_sitter.language,
+# sandbox.allowlist. Values below are examples, not tuned defaults.
+
+[gate]
+command = "cargo test"
+
+[tree_sitter]
+language = "rust"
+
+[sandbox]
+allowlist = ["cargo", "rustc", "git"]
