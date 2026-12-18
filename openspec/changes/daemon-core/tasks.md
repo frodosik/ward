@@ -34,9 +34,11 @@ and `cargo test` work). Owner: coder.
   `workspace.list`, `workspace.remove` (D2 method table); `flock` on `.jj/ward/daemon.pid`; client
   auto-spawn with 5s deadline and one retry (design D3); stale socket replaced at startup.
   Done when: `ward daemon` serves a ping; a second instance exits non-zero naming the running PID;
-  a client with no daemon auto-spawns and its request succeeds; SIGTERM exits 0.
+  a client with no daemon auto-spawns and its request succeeds; two concurrent `workspace.add`
+  requests both succeed and the jj op log records them one after the other; SIGTERM exits 0.
   Verify: `cargo test daemon_lifecycle` (negative: with the flock call removed, two daemons both
-  start and the single-daemon assertion fails).
+  start and the single-daemon assertion fails; a thread-per-connection handler fails the op-log
+  ordering assertion).
   Depends on: 1; Owner: coder.
 
 - [ ] 4. Startup reconciliation
@@ -68,9 +70,10 @@ and `cargo test` work). Owner: coder.
   Requirement: workspace-registry — all three requirements.
   Scope: `src/cli/workspace.rs` (new), `src/workspace/registry.rs` (new).
   Contract: path `~/.ward/workspaces/<repo_hash>/<agent>/` (repo_hash per design D5); registry row
-  (agent_id, path, base_op_id, bypass=0) written via the daemon `workspace.add` method (D2 table),
-  base_op_id from op_head at creation; duplicate agent and unknown agent exit non-zero;
-  externally deleted workspace flagged `missing` in list.
+  (agent_id, path, base_op_id, bypass=0) written via the daemon `workspace.add` method (D2 table);
+  `list` and `remove` are served via the daemon methods `workspace.list`/`workspace.remove` — the
+  CLI never calls the engine directly; base_op_id from op_head at creation; duplicate agent and
+  unknown agent exit non-zero; externally deleted workspace flagged `missing` in list.
   Done when: new/list/remove behave per spec including both error cases.
   Verify: `cargo test workspace_mgmt` (negative: creating the same agent twice leaves exactly one
   registry row and the second command exits non-zero).

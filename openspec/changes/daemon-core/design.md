@@ -59,7 +59,7 @@ entirely lock-free", hence the single writer (fact #10). See proposal.md — Why
   Stable per machine, collision-safe for one developer's workspaces. The design doc leaves the
   hash unspecified; this is a non-material local choice.
 - **D6 — state.db schema is created at init** with the tables §6.4 assigns to state.db (tickets,
-  inbox, cursors, workspace registry `workspaces(agent TEXT PK, repo_root TEXT, base_op_id TEXT,
+  inbox, cursors, workspace registry `workspaces(agent_id TEXT PK, path TEXT, base_op_id TEXT,
   bypass INTEGER NOT NULL DEFAULT 0)`, read-set, hit_count, approved hashes), even though #7/#9
   fill them later; recovery reads tickets defensively (empty queue = no-op). The `bypass` flag
   marks workspaces created outside ward (default 0; set by future bypass detection).

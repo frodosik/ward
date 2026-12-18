@@ -46,7 +46,7 @@ component can be built or tested safely.
   `~/.ward/workspaces/<repo_hash>/<agent>/` (outside the repo tree, fact #11), registry row and
   `base_op_id` written to `state.db` (§6.2 step 2).
 - New dependencies: jj-lib (pinned version behind the `WorkspaceEngine` adapter trait, Q1) and a
-  bundled SQLite crate (e.g. `rusqlite` with `bundled-sqlite`).
+  bundled SQLite crate (`rusqlite` with the `bundled` feature).
 
 ## Capabilities
 

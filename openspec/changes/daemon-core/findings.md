@@ -16,3 +16,16 @@ Mechanical validity: `openspec validate daemon-core --strict` passes (per task c
 | 4 | nit | traceability | state-store scenario "Operational data written at init" asserts state.db exists after init, but task 5's Done when (tasks.md:58-59) lists only .git/.jj/config.toml/trunk/daemon; task 2's "opening a fresh repo creates both files" never names which entry point init uses. | `tasks.md:52-62`, `specs/state-store/spec.md:22-25` | Add "state.db and cache.db created with schema" to task 5's Done when, or state in task 2 that the init path calls the schema bootstrap. |
 
 Verdict: **revise** — findings 1 and 2 are material (unresolved dependency pin; unspecified IPC mutation surface affecting tasks 3 and 6). Fix both in design.md/tasks.md; the nits are local. No blocker: nothing implements wrong behavior as written, and the change's scope, non-goals, traceability and scenario coverage meet the Closed-Task standard.
+
+## Round-2 disposition (2026-12-18)
+
+Recheck council (2 fresh reviewers, `findings-recheck-2.md`): verdict revise — 1 major + 3 nits.
+All four fixed in artifacts:
+
+- Major (no concurrency acceptance assertion): task 3 Done-when + Verify now assert two concurrent
+  `workspace.add` requests serialize in the op log (thread-per-connection handler fails).
+- Nit (registry vocabulary split): D6 DDL aligned to `agent_id`/`path`; bypass added to the
+  workspace-registry requirement text.
+- Nit (task 6 silent on list/remove route): contract now states list/remove are served via the
+  daemon D2 methods; CLI never calls the engine directly.
+- Nit (`bundled-sqlite` typo): proposal aligned to rusqlite's `bundled` feature.

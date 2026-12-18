@@ -12,7 +12,7 @@ design §6.2 step 2, fact #11.)
 
 When `ward workspace new <agent>` runs, a jj workspace SHALL be created at
 `~/.ward/workspaces/<repo_hash>/<agent>/` (outside the repo tree) and a registry row (agent_id,
-path, base_op_id) SHALL be written to `state.db`.
+path, base_op_id, bypass flag defaulting to 0) SHALL be written to `state.db`.
 
 #### Scenario: Workspace created and registered
 
