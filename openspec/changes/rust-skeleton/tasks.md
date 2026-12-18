@@ -8,7 +8,7 @@
   Scope: `.forgejo/workflows/ci.yml`
   Done when: a push runs fmt, clippy `-D warnings`, and test; any of them red turns the run red.
   Verify: push the branch, watch the run (negative: locally `cargo clippy -- -D warnings` on a file with an unused import exits non-zero).
-- [ ] Sample ward config
+- [x] Sample ward config
   Scope: `.ward/config.toml`
   Done when: keys `gate.command`, `tree_sitter.language`, `sandbox.allowlist` present with example values; file parses as TOML.
   Verify: `python3 -c "import tomllib; tomllib.load(open('.ward/config.toml','rb'))"` (negative: drop a closing bracket and the parse raises).
