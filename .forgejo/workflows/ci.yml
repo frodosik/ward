@@ -6,9 +6,9 @@ on:
 
 jobs:
   gate:
-    runs-on: ubuntu-latest
-    # The runner maps ubuntu-latest to node:lts, which has no Rust toolchain
-    # (run #1 failed with "cargo: command not found"). Override the job image
+    runs-on: ubuntu-24.04
+    # The global runners (ubuntu-24.04, same as all repos) map to images without
+    # a Rust toolchain (run #1 failed with "cargo: command not found"). Override the job image
     # with a full Rust image (rustfmt + clippy included). actions/checkout@v4
     # is a node action and cannot run here, so checkout is done natively with
     # git (SHA fetch over http from the Forgejo instance is proven to work).
