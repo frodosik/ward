@@ -6,9 +6,10 @@ on:
 
 jobs:
   gate:
-    runs-on: ubuntu-latest
-    # The runner maps ubuntu-latest to node:lts, which has no Rust toolchain
-    # (run #1 failed with "cargo: command not found"). Override the job image
+    runs-on: docker
+    # The job needs a container (rust image); only the docker-labelled global runners
+    # (work-dell-1/2) can run it. Host runners without docker fail with "cargo: command
+    # not found" (run #17 on vps-forgejo-1). Override the job image with a full Rust image
     # with a full Rust image (rustfmt + clippy included). actions/checkout@v4
     # is a node action and cannot run here, so checkout is done natively with
     # git (SHA fetch over http from the Forgejo instance is proven to work).
@@ -20,6 +21,8 @@ jobs:
           git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
           git fetch --depth 1 origin "$GITHUB_SHA"
           git checkout --force FETCH_HEAD
+      - name: Install rustfmt + clippy
+        run: rustup component add rustfmt clippy
       - name: Format
         run: cargo fmt --check
       - name: Clippy

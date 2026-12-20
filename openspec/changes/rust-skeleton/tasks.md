@@ -8,8 +8,9 @@
   Scope: `.forgejo/workflows/ci.yml`
   Done when: a push runs fmt, clippy `-D warnings`, and test; any of them red turns the run red.
   Verify: push the branch, watch the run (negative: locally `cargo clippy -- -D warnings` on a file with an unused import exits non-zero).
-  Note (2026-12-18): runner gap — no act_runner is registered on the Forgejo instance, so the
-  CI-run half stays unverifiable until devops registers a runner; the three gate commands pass
+  Note (2026-12-18, updated 2026-12-20): runner gap resolved — ward runs on the global runners
+  (label ubuntu-24.04, same as all repos); the dedicated ward-ci-runner is removed by the owner.
+  The three gate commands pass
   locally on this branch (fmt clean, clippy 0 warnings, test 1 passed). Checkbox stays open
   until the CI-run evidence exists.
 - [x] Sample ward config
